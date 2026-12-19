@@ -1,0 +1,184 @@
+---
+import { buildResume, inline, type Variant } from '../lib/resume';
+import '../styles/resume.css';
+
+interface Props { variant: Variant }
+const { variant } = Astro.props;
+const r = buildResume(variant);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const photo = r.profile.photo ? `${base}${r.profile.photo}` : undefined;
+const totalPages = r.page2.length ? 2 : 1;
+const detailed = (list: typeof r.page1) => list.filter((e) => e.bullets?.length);
+const compact = (list: typeof r.page1) => list.filter((e) => !e.bullets?.length);
+---
+<!doctype html>
+<html lang={variant.lang === 'zh' ? 'zh-Hant-TW' : variant.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{variant.pageTitle}</title>
+    {variant.description && <meta name="description" content={variant.description} />}
+    {variant.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="toolbar">
+      <span class="toolbar-hint">A4 履歷 · 列印時請選「A4」、邊界「無」，並勾選「背景圖形」</span>
+      <button type="button" onclick="window.print()">列印 ／ 存成 PDF</button>
+    </div>
+
+    <main class="sheets">
+      <!-- ───── 第 1 頁 ───── -->
+      <section class="page">
+        <header class="hero">
+          {photo && <img class="hero-photo" src={photo} alt={r.profile.name} />}
+          <div class="hero-text">
+            <h1 class="name">{r.profile.name}</h1>
+            <p class="role">{r.profile.title}</p>
+            <hr />
+            <ul class="contacts">
+              {r.profile.contacts.map((c) => (
+                <li>{c.href ? <a href={c.href}>{c.label}</a> : c.label}</li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        <section class="block">
+          <h2>{r.labels.summary}</h2>
+          <p class="summary">{r.summary}</p>
+        </section>
+
+        {r.skills.length > 0 && (
+          <section class="block skills">
+            <h2>{r.labels.skills ?? '技術能力'}</h2>
+            <dl>
+              {r.skills.map((g) => (
+                <>
+                  <dt>{g.label}</dt>
+                  <dd>{g.items}</dd>
+                </>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        <hr class="divider" />
+
+        <section class="block">
+          <h2>{r.labels.experience}</h2>
+          {detailed(r.page1).map((e) => (
+            <article class="job">
+              <h3>{e.title}</h3>
+              <p class="company">{e.company}</p>
+              <p class="period">{e.period}</p>
+              <ul>{e.bullets!.map((b) => <li set:html={inline(b)} />)}</ul>
+            </article>
+          ))}
+          {compact(r.page1).length > 0 && (
+            <div class="job-grid">
+              {compact(r.page1).map((e) => (
+                <article class="job">
+                  <h3>{e.title}</h3>
+                  <p class="company">{e.company}</p>
+                  <p class="period">{e.period}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <footer class="page-no">1/{totalPages}</footer>
+      </section>
+
+      <!-- ───── 第 2 頁 ───── -->
+      {r.page2.length > 0 && (
+        <section class="page">
+          <header class="mini-hero">
+            {photo && <img class="mini-photo" src={photo} alt="" />}
+            <div>
+              <p class="mini-name">{r.profile.name}</p>
+              <p class="mini-role">{r.profile.title}</p>
+              <ul class="mini-contacts">
+                {r.profile.contacts.map((c) => <li>{c.label}</li>)}
+              </ul>
+            </div>
+          </header>
+
+          <section class="block">
+            <h2>{r.labels.experience}</h2>
+            {detailed(r.page2).map((e) => (
+              <article class="job">
+                <h3>{e.title}</h3>
+                <p class="company">{e.company}</p>
+                <p class="period">{e.period}</p>
+                <ul>{e.bullets!.map((b) => <li set:html={inline(b)} />)}</ul>
+              </article>
+            ))}
+            {compact(r.page2).length > 0 && (
+              <div class="job-grid">
+                {compact(r.page2).map((e) => (
+                  <article class="job">
+                    <h3>{e.title}</h3>
+                    <p class="company">{e.company}</p>
+                    <p class="period">{e.period}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section class="bottom">
+            <div>
+              <h2>{r.labels.education}</h2>
+              {r.education.map((ed) => (
+                <div class="edu">
+                  <h3>{ed.degree}</h3>
+                  <p>{ed.school}</p>
+                  <p>{ed.period}</p>
+                </div>
+              ))}
+            </div>
+            <div>
+              <h2>{r.labels.languages}</h2>
+              <ul class="plain">{r.languages.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          </section>
+
+          <footer class="page-no">2/{totalPages}</footer>
+        </section>
+      )}
+    </main>
+
+    <div class="overflow-warning" hidden>
+      ⚠ 有一頁內容超出 A4，紅框標示的那頁印出來會被切掉。請刪減文字，或改 variants 裡的 page2StartsAt。
+    </div>
+
+    <script>
+      // 1) 手機等窄螢幕：把整張 A4 等比縮小顯示（列印不受影響）
+      const fit = () => {
+        const pageWidth = 794; // 210mm 在 96dpi 下的 px
+        const zoom = Math.min(1, (window.innerWidth - 16) / pageWidth);
+        document.documentElement.style.setProperty('--sheet-zoom', String(zoom));
+      };
+      // 2) 編輯時的安全網：任何一頁內容超出 A4 就標紅框
+      const checkOverflow = () => {
+        let any = false;
+        document.querySelectorAll<HTMLElement>('.page').forEach((p) => {
+          const over = p.scrollHeight > p.clientHeight + 1;
+          p.classList.toggle('is-overflowing', over);
+          any ||= over;
+        });
+        document.querySelector<HTMLElement>('.overflow-warning')!.hidden = !any;
+      };
+      window.addEventListener('resize', fit);
+      fit();
+      document.fonts.ready.then(checkOverflow);
+    </script>
+  </body>
+</html>

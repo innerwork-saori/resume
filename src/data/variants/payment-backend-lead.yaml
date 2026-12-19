@@ -1,0 +1,54 @@
+# 電子支付產業 Backend Lead 版：/payment-backend-lead
+
+slug: payment-backend-lead
+lang: zh
+pageTitle: Saori Hsieh｜Backend Lead（電子支付）
+description: Saori Hsieh 履歷：電子支付產業 Backend Lead ／ 後端技術主管。
+noindex: true
+
+title: Backend Lead ／ 後端技術主管
+
+summary: 15 年以上 C# / .NET 後端開發與系統分析經驗。近 5 年在怡和餐飲集團（必勝客、肯德基）帶領電商與 APP 工程團隊，負責全台連鎖訂購系統的後端與 API，主導信用卡與七種行動支付的串接架構，並打通電商、POS、CRM 之間的會員資料與交易流程，並把系統穩定度、效能與事故應變做到可量化的改善。另有 7 年政府醫療系統經驗，熟悉高資料正確性要求與年度資安稽核。
+
+skills:
+  - label: 後端開發
+    items: C# / .NET（主力）、RESTful API、資料庫查詢與 Stored Procedure 效能調校
+  - label: 系統整合
+    items: 多元支付架構與串接（信用卡、行動支付、退款）、電商／POS／CRM 與外部廠商 API
+  - label: 雲端與維運
+    items: GCP（GAE、Cloud Run、VM、VPC）、地端遷移上雲、雲端成本盤點、事故應變
+  - label: 團隊與流程
+    items: 團隊 KPI 與績效考核、SDLC、系統分析與架構文件化、AI 輔助開發與 Code Review
+
+experienceOverrides:
+  css:
+    bullets:
+      - 負責集團電商與業務系統的需求分析，與跨部門利害關係人釐清需求，轉譯為明確之技術規格。
+      - 設計並優化內部作業流程，減少 35% 人工作業並提升資料準確性。
+
+  jrg-am:
+    bullets:
+      - 主導多元支付的**架構設計並帶領團隊串接**信用卡、LINE Pay、Apple Pay、Google Pay、全支付、悠遊付、街口支付、icash Pay，並負責**退款處理**。
+      - 負責必勝客電商與 APP 的後端與 API，帶領 6 人工程團隊（全端、API、iOS／Android 及 ERP 支援），訂定團隊 KPI 並執行績效考核。
+      - 接手並整頓由外部廠商開發之既有系統，以 C# / .NET 優化 APP / API 架構，**系統當機率降低 70%，API 回應速度提升 40%**。
+      - 建置後端服務串接 **CRM、電商與 POS**，打通跨通路會員資料與交易流程。
+      - 參與地端系統遷移至 GCP 並盤點雲端成本；支援 BYOD 方案導入全台 187 間門市。
+
+  jrg-sse:
+    bullets:
+      - 在無文件、無原廠支援的情況下，逆向工程肯德基點餐機系統，透過觀察資料庫異動反推資料流，**門市不中斷營運**下完成接手。
+      - 優化資料庫查詢邏輯，**平均回應時間由 10 秒縮短至 2 秒**，系統維運成本降低 30%。
+      - 主導系統緊急應變處理，獨立排除 95% 緊急故障，**平均停機時間由 4 小時降至 1 小時**。
+      - 建立後端技術文件標準與知識庫，降低系統交接與維運風險。
+
+  iisi:
+    bullets:
+      - 以 C# / .NET 開發並維運跨年度**（103–108年度）「癌症品質／防治品質管理資訊系統」**，服務全國約三百間醫療院所之資料回報作業，負責系統分析與架構設計。
+      - COVID-19 期間擔任**健保後台防疫系統**（TOCC、機場檢疫、口罩實名制）備援工程師，平時待命、於事故時即時支援。
+      - 主動優化系統流程與使用者體驗，人工作業時間減少 50%，系統使用率提升 40%。
+
+  # 和後端主管職關聯較低，這一版只留職稱與年份（兩欄精簡格式）
+  iprefer:
+    bullets: []
+
+page2StartsAt: jrg-sse

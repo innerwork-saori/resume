@@ -1,0 +1,97 @@
+# 中文履歷主資料：工作經歷只在這裡寫一次，各版本（variants/）只寫差異。
+# 條目文字可用 **粗體** 標記重點。
+#
+# ⚠ GitHub Pages 免費方案的 repo 是公開的，這個檔案任何人都看得到。
+#   手機號碼等不想公開的資料不要寫進來。
+
+profile:
+  name: SAORI HSIEH
+  title: IT 經理 ／ 軟體研發暨資訊主管
+  photo: photo.jpg
+  contacts:
+    - label: saori.looking4job@m2k.com.tw
+      href: mailto:saori.looking4job@m2k.com.tw
+    - label: linkedin.com/in/saorimarquez
+      href: https://www.linkedin.com/in/saorimarquez/
+
+summary: 具 15 年以上系統開發與系統分析經驗，核心技術背景為 C# / .NET，具完整 SDLC 實務與 2 年以上工程團隊管理經驗，曾任 IT Manager。長期參與政府衛生醫療系統開發（癌症品質管理、COVID-19 防疫系統），擅長跨部門溝通，將複雜需求轉化為可執行技術方案。
+
+experience:
+  - id: css
+    title: Senior System Analyst
+    company: Chow Sang Sang Group
+    period: 2026年1月 – 現職
+    bullets:
+      - 與跨部門利害關係人合作釐清系統需求，將業務需求轉譯為明確之技術規格。
+      - 設計並優化內部作業流程，減少 35% 人工作業並提升資料準確性。
+      - 協調工程師與 QA 團隊於開發及測試階段合作，確保系統問題於時效內排除。
+
+  - id: jrg-am
+    title: Assistant Manager
+    company: Jardine Restaurant Group
+    period: 2023年4月 – 2025年12月
+    bullets:
+      - 接手並整頓由外部廠商開發之既有系統，帶領工程團隊以 C# / .NET 優化 APP / API 架構，系統當機率降低 70%，API 回應速度提升 40%。
+      - 主導系統分析並與跨部門團隊合作解決關鍵使用者痛點，系統問題回報與客訴顯著下降。
+      - 加速需求分析與問題排除流程，效率提升 50%，強化整體營運效能。
+
+  - id: jrg-sse
+    title: Senior Software Engineer
+    company: Jardine Restaurant Group
+    period: 2021年3月 – 2023年4月
+    bullets:
+      - 逆向工程一套以 C# / .NET 建置、複雜且缺乏文件之既有系統，重新優化資料結構，回應速度提升 50%，並解決 80% 使用者問題。
+      - 優化資料庫查詢邏輯，平均回應時間由 10 秒縮短至 2 秒，系統維運成本降低 30%。
+      - 主導系統緊急應變處理，獨立排除 95% 緊急故障，平均停機時間由 4 小時降至 1 小時，於資源受限情況下如期完成五項高優先系統修復專案。
+
+  - id: iisi
+    title: System Engineer
+    company: International Integrated Systems, Inc.
+    period: 2014年5月 – 2021年3月
+    bullets:
+      - 主動優化系統流程與使用者體驗，人工作業時間減少 50%，系統使用率提升 40%。
+      - 以 C# / .NET 開發並維運跨年度**（103–108年度）「癌症品質／防治品質管理資訊系統」**，服務全國約三百間醫療院所之癌症防治資料回報作業。
+      - COVID-19 期間擔任**健保後台防疫系統**（TOCC、機場檢疫、口罩實名制）備援工程師，平時待命、於事故時支援，並協助測試與文件整理。
+      - 另領導「**慢性病防治管理系統**」專案初期建置，於團隊人力到齊後完成交接並退出專案。
+
+  - id: iprefer
+    title: Project Engineer
+    company: iPrefer Digital Integrated Marketing
+    period: 2013年3月 – 2013年9月
+    bullets:
+      - 接手前任工程師未完成之專案，兩週內交付三項專案並確保如期完成。
+      - 快速掌握公司 C# / .NET 開發框架，任務完成率達 100%，維持業務不中斷。
+
+  # 以下沒有 bullets 的經歷，會以兩欄精簡格式呈現
+  - id: xodtec
+    title: IT Manager
+    company: Xodtec Technology CO., Ltd.
+    period: 2011年12月 – 2013年3月
+
+  - id: ttu
+    title: Programmer
+    company: Tatung University
+    period: 2010年4月 – 2011年12月
+
+  - id: liontravel
+    title: Programmer
+    company: LION TRAVEL SERVICE CO., LTD
+    period: 2007年7月 – 2009年7月
+
+education:
+  - degree: 資訊管理學系 學士
+    school: 靜宜大學
+    period: 2007年畢業
+
+languages:
+  - 中文 — 母語
+  - 英文 — 進階
+  - 日文 — 中等
+  - 西班牙文 — 初階
+
+labels:
+  summary: 專業摘要
+  skills: 技術能力
+  experience: 工作經歷
+  education: 學歷
+  languages: 語言能力

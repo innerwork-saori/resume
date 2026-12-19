@@ -1,0 +1,10 @@
+# 一般版：網站首頁 /
+# 每個版本只寫和主資料不同的地方，沒寫的欄位就沿用 resume.<lang>.yaml。
+slug: ""                 # 空字串 = 首頁
+lang: zh
+pageTitle: Saori Hsieh｜IT 經理 ／ 軟體研發暨資訊主管
+description: Saori Hsieh 的線上履歷，15 年以上 C# / .NET 系統開發與系統分析經驗。
+noindex: false           # 首頁允許搜尋引擎收錄
+
+# 第 2 頁從哪一段經歷開始（填經歷的 id）
+page2StartsAt: iisi

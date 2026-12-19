@@ -1,0 +1,14 @@
+---
+import ResumePage from '../layouts/ResumePage.astro';
+import { getVariants, type Variant } from '../lib/resume';
+
+// src/data/variants 裡每個有 slug 的檔案，各自產生一頁 /<slug>
+export function getStaticPaths() {
+  return getVariants()
+    .filter((v) => v.slug)
+    .map((v) => ({ params: { variant: v.slug }, props: { variant: v } }));
+}
+
+const { variant } = Astro.props as { variant: Variant };
+---
+<ResumePage variant={variant} />

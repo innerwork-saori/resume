@@ -1,0 +1,8 @@
+---
+import ResumePage from '../layouts/ResumePage.astro';
+import { getVariants } from '../lib/resume';
+
+const variant = getVariants().find((v) => v.slug === '');
+if (!variant) throw new Error('src/data/variants 裡需要一個 slug 為空字串的首頁版本');
+---
+<ResumePage variant={variant} />
