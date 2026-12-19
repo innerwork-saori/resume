@@ -1,5 +1,7 @@
 # Saori Hsieh — 線上履歷
 
+網站：https://resume.heysaori.com
+
 每一頁都是一張 A4，網頁直接按「列印 ／ 存成 PDF」就是投遞用的履歷。
 
 ## 本機預覽
@@ -29,7 +31,7 @@ npm run dev
 複製 `src/data/variants/healthcare-it.yaml`，改 `slug`（就是網址），只寫和主資料不同的欄位：
 
 ```yaml
-slug: software-lead            # → https://<網址>/software-lead
+slug: software-lead            # → https://resume.heysaori.com/software-lead
 lang: zh
 pageTitle: Saori Hsieh｜軟體開發主管
 noindex: true                  # 不讓 Google 收錄
@@ -53,6 +55,11 @@ page2StartsAt: iisi
 2. 到 repo 的 **Settings → Pages**，Source 選 **GitHub Actions**。
 3. 之後每次 push 到 `main`，`.github/workflows/deploy.yml` 都會自動重新建置並上線。
 
-網址會是 `https://<GitHub 帳號>.github.io/<repo 名稱>/`。之後想換成自己的網域，到 Settings → Pages 設定 Custom domain 就好，不用改程式。
+網址是 **https://resume.heysaori.com**，設定方式：
+
+- DNS（Namecheap → Advanced DNS）：CNAME Record，Host `resume`，Value `innerwork-saori.github.io.`
+- GitHub：Settings → Pages 的 Custom domain 填 `resume.heysaori.com`，並勾選 Enforce HTTPS
+- 舊網址 `https://innerwork-saori.github.io/resume/` 會自動轉到新網域
+- 網站的網址和路徑由 workflow 自動帶入，換網域不用改程式
 
 > ⚠ 免費帳號的 GitHub Pages 需要 **public repo**，repo 裡的所有檔案任何人都看得到。手機號碼等不想公開的資料不要寫進來。
