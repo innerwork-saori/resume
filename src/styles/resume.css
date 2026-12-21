@@ -13,7 +13,11 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html {
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  /* 關掉 iOS 的文字自動放大，否則手機上字會變大、排版和電腦不同 */
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
 body {
   margin: 0;
   font-family: var(--sans);
@@ -46,7 +50,7 @@ a { color: inherit; text-decoration: none; }
 .sheets {
   display: flex; flex-direction: column; align-items: center; gap: 24px;
   padding: 24px 8px 48px;
-  zoom: var(--sheet-zoom);
+  overflow-x: clip;
 }
 
 /* ── 一張 A4 ── */
@@ -58,6 +62,12 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
   overflow: hidden;
   display: flex; flex-direction: column;
+  flex-shrink: 0;
+  /* 窄螢幕等比縮小：用 transform 而不是 zoom，版面仍以原尺寸排，
+     手機和電腦的斷行完全相同；負 margin 收掉縮小後多出的高度 */
+  transform: scale(var(--sheet-zoom));
+  transform-origin: top center;
+  margin-bottom: calc(297mm * (var(--sheet-zoom) - 1));
 }
 .page.is-overflowing { outline: 3px solid #d33; }
 .page-no {
@@ -131,7 +141,7 @@ a { color: inherit; text-decoration: none; }
 @media print {
   body { background: none; }
   .toolbar, .overflow-warning { display: none !important; }
-  .sheets { display: block; padding: 0; zoom: 1; }
-  .page { box-shadow: none; outline: none; margin: 0; break-after: page; }
+  .sheets { display: block; padding: 0; }
+  .page { box-shadow: none; outline: none; margin: 0; transform: none; break-after: page; }
   .page:last-child { break-after: auto; }
 }
